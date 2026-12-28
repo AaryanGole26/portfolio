@@ -5,7 +5,7 @@ const fs = require('fs');
 const http = require('http');
 const path = require('path');
 
-const chat = require('../netlify/functions/chat');
+const { answer } = require('../netlify/lib/chat');
 const health = require('../netlify/functions/health');
 const submissionCreated = require('../netlify/functions/submission-created');
 
@@ -21,11 +21,17 @@ const MIME_TYPES = {
   '.mp4': 'video/mp4',
   '.pdf': 'application/pdf'
 };
+const chat = {
+  handler: ({ httpMethod, headers, body }) => answer({ method: httpMethod, headers, body, ip: 'local' })
+};
 const FUNCTIONS = { '/api/chat': chat, '/api/health': health };
 
 async function readBody(request) {
   let body = '';
-  for await (const chunk of request) body += chunk;
+  for await (const chunk of request) {
+    body += chunk;
+    if (body.length > 100000) throw new Error('Request body too large');
+  }
   return body;
 }
 

@@ -2,7 +2,7 @@ const nodemailer = require('nodemailer');
 
 const SMTP_TIMEOUT_MS = 8000;
 
-function createMailer() {
+function createMailer(options = {}) {
   const user = process.env.EMAIL_ADDRESS;
   const pass = (process.env.EMAIL_PASSWORD || '').replace(/\s/g, '');
   if (!user || !pass) return null;
@@ -15,7 +15,8 @@ function createMailer() {
     auth: { user, pass },
     connectionTimeout: SMTP_TIMEOUT_MS,
     greetingTimeout: SMTP_TIMEOUT_MS,
-    socketTimeout: SMTP_TIMEOUT_MS
+    socketTimeout: SMTP_TIMEOUT_MS,
+    ...options
   });
 }
 

@@ -4,6 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const CHAT_TIMEOUT_MS = 12000;
   const STACKED_LAYOUT = window.matchMedia('(min-width: 1025px), (min-width: 821px) and (min-height: 501px)');
 
+  const TAB_BAR = window.matchMedia('(max-width: 740px)');
+
   const nav = document.querySelector('.global-nav');
   const isStackedLayout = () => STACKED_LAYOUT.matches;
 
@@ -18,15 +20,18 @@ document.addEventListener('DOMContentLoaded', () => {
   initToastAndCopy();
   initNavbar();
   initScrollSpy();
+  initTabBar();
   initScrollProgress();
   initPointerEffects();
   const videos = initVideos();
-  initProjects(videos);
+  const projects = initProjects(videos);
+  initTrace();
   initContactForm();
   initChatbot();
   initCursor();
   initClock();
   initChatDock();
+  initReveal();
 
   function initFadeIn() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, { rootMargin: '0px 0px -60px 0px', threshold: 0.05 });
 
-    document.querySelectorAll('.section-content, .timeline-item, .certifications').forEach((element) => {
+    document.querySelectorAll('.section-content, .certifications').forEach((element) => {
       element.style.opacity = '0';
       element.style.transform = 'translateY(30px)';
       element.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
@@ -71,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // The browser bar on iPhone and Android takes the page colour.
     const themeColor = document.getElementById('themeColor');
     const syncThemeColor = () => {
-      themeColor.content = document.body.classList.contains('light-mode') ? '#f8f9fa' : '#080b16';
+      themeColor.content = document.body.classList.contains('light-mode') ? '#ffffff' : '#000000';
     };
     syncThemeColor();
 
@@ -132,9 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // The stacked project cards fill the screen, so the navbar steps aside for them.
     const syncVisibility = () => {
       const hidden = projectsInView && isStackedLayout();
-      nav.style.transform = hidden ? 'translateY(calc(-100% - 24px))' : 'translateY(0)';
-      nav.style.opacity = hidden ? '0' : '1';
-      nav.style.pointerEvents = hidden ? 'none' : 'all';
+      nav.classList.toggle('away', hidden);
     };
 
     new IntersectionObserver(([entry]) => {
@@ -148,16 +151,28 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function initScrollSpy() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const container = document.querySelector('.nav-links');
     const links = [...document.querySelectorAll('.nav-item')];
     const indicator = document.createElement('span');
     indicator.className = 'nav-indicator';
     indicator.setAttribute('aria-hidden', 'true');
+    const lens = document.createElement('i');
+    indicator.append(lens);
     container.prepend(indicator);
 
     // The indicator slides to a hovered link, then back to the current section.
-    const moveIndicator = (link) => {
-      if (!link) {
+    let target = null;
+    const moveIndicator = (wanted) => {
+      // The tab bar leaves out Focus, so About stands in for it.
+      const link = wanted?.hash === '#systems' && !wanted.offsetWidth ? links.find(({ hash }) => hash === '#about') : wanted;
+      links.forEach((item) => item.classList.toggle('lit', item === link));
+      if (link !== target && target && !reduceMotion) {
+        // Swells like a drop of water while it travels.
+        lens.animate([{ transform: 'none' }, { transform: 'scale(1.1, 1.24)', offset: 0.4 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
+      }
+      target = link;
+      if (!link?.offsetWidth) {
         indicator.style.opacity = '0';
         return;
       }
@@ -184,6 +199,17 @@ document.addEventListener('DOMContentLoaded', () => {
     document.fonts?.ready.then(() => moveIndicator(activeLink()));
   }
 
+  // On phones the tab bar shrinks while reading down the page, and grows back on the way up.
+  function initTabBar() {
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 8) return;
+      document.body.classList.toggle('tabs-small', y > lastY && y > 200);
+      lastY = y;
+    }, { passive: true });
+  }
+
   function initScrollProgress() {
     const bar = document.querySelector('.scroll-progress');
     let frame = null;
@@ -204,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!finePointer) return;
 
-    const SPOTLIGHT = '.system-card, .skill-bento-card, .timeline-content, .certifications, .contact-form';
+    const SPOTLIGHT = '.system-card, .stack-card, .certifications, .contact-form';
     document.addEventListener('pointermove', (event) => {
       const card = event.target.closest?.(SPOTLIGHT);
       if (!card) return;
@@ -400,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const overlay = container.querySelector('.play-overlay-v2');
       const label = overlay.querySelector('.play-label');
       const poster = container.querySelector('.showcase-img');
-      let defaultLabel = label.textContent;
+      const defaultLabel = label.textContent;
       let controlsBuilt = false;
 
       video.controls = false;
@@ -411,14 +437,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const showUnavailable = () => {
         container.classList.remove('playing', 'buffering');
-        label.textContent = 'Could not load · tap to retry';
+        label.textContent = 'Couldn’t load, retry';
       };
-
-      // The label shows the demo length once its details have loaded.
-      video.addEventListener('loadedmetadata', () => {
-        defaultLabel = `Watch demo · ${formatTime(video.duration)}`;
-        if (!container.classList.contains('playing')) label.textContent = defaultLabel;
-      });
 
       overlay.addEventListener('click', () => {
         pauseAll(container);
@@ -442,7 +462,7 @@ document.addEventListener('DOMContentLoaded', () => {
       video.addEventListener('play', () => pauseAll(container));
     });
 
-    // Fetch only each video's header when it nears the screen, to show its length.
+    // Fetch only each video's header when it nears the screen, so it starts sooner.
     const nearby = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -493,13 +513,23 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Where a card sticks: below the navbar on phones, or higher if it is taller than the screen.
+    const tabBarSpace = () => (TAB_BAR.matches ? 84 : 0);
     const stickLimit = () => (isStackedLayout() ? 0 : nav.getBoundingClientRect().bottom + 10);
 
     // A card taller than the screen scrolls to its bottom edge before it sticks.
     const updateStickyOffsets = () => {
-      visibleCards.forEach((card) => {
-        const offset = Math.min(stickLimit(), window.innerHeight - card.offsetHeight);
+      const spare = Math.min(...visibleCards.map((card) => {
+        const info = card.querySelector('.showcase-info');
+        const { paddingTop, paddingBottom } = getComputedStyle(info);
+        return window.innerHeight - info.firstElementChild.offsetHeight - parseFloat(paddingTop) - parseFloat(paddingBottom) - 1;
+      }));
+      list.style.setProperty('--visual-height', `${Math.round(Math.min(Math.max(spare, 220), window.innerHeight * 0.54))}px`);
+
+      visibleCards.forEach((card, index) => {
+        const offset = Math.min(stickLimit(), window.innerHeight - tabBarSpace() - card.offsetHeight);
+        const previousHeight = index ? visibleCards[index - 1].offsetHeight : 0;
         card.style.setProperty('--stick-top', `${offset}px`);
+        card.style.setProperty('--previous-height', `${previousHeight}px`);
       });
     };
 
@@ -530,12 +560,26 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
+    // The white thumb slides between the filters.
+    const thumb = document.createElement('span');
+    thumb.className = 'filter-thumb';
+    document.querySelector('.projects-filters').prepend(thumb);
+    const moveThumb = () => {
+      const active = filterButtons.find((button) => button.classList.contains('active'));
+      thumb.style.width = `${active.offsetWidth}px`;
+      thumb.style.height = `${active.offsetHeight}px`;
+      thumb.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+    };
+    window.addEventListener('resize', moveThumb);
+    document.fonts?.ready.then(moveThumb);
+
     const applyFilter = (filter) => {
       filterButtons.forEach((button) => {
         const isActive = button.dataset.filter === filter;
         button.classList.toggle('active', isActive);
         button.setAttribute('aria-pressed', String(isActive));
       });
+      moveThumb();
 
       visibleCards = cards.filter((card) => {
         if (filter === 'all') return true;
@@ -597,6 +641,119 @@ document.addEventListener('DOMContentLoaded', () => {
     cards.forEach((card) => resizeObserver.observe(card));
     window.addEventListener('resize', scheduleLayoutUpdate);
     window.addEventListener('scroll', scheduleLayoutUpdate, { passive: true });
+
+    return {
+      // Scrolls to a project, showing every project first if the current filter hides it.
+      reveal(id) {
+        if (!visibleCards.some((card) => card.dataset.project === id)) applyFilter('all');
+        requestAnimationFrame(() => scrollToProject(id));
+      }
+    };
+  }
+
+  // Results and dots in the search graph ask for a section or a project by its id.
+  function initReveal() {
+    document.addEventListener('reveal', (event) => {
+      const project = event.detail.match(/^project-(\d+)$/);
+      if (project) projects.reveal(project[1]);
+      else document.getElementById(event.detail)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  // Draws each job as a span on a shared time axis, the way a request trace does.
+  function initTrace() {
+    const trace = document.getElementById('trace');
+    const rows = [...trace.querySelectorAll('li')];
+    const toMonths = (value) => {
+      const [year, month] = value.split('-').map(Number);
+      return year * 12 + month - 1;
+    };
+    const today = new Date();
+    const now = today.getFullYear() * 12 + today.getMonth() + 1;
+    const start = Math.min(...rows.map((row) => toMonths(row.dataset.from))) - 2;
+    const percent = (month) => `${((month - start) / (now - start)) * 100}%`;
+
+    const describe = (months) => {
+      const years = Math.floor(months / 12);
+      const rest = months % 12;
+      return [years && `${years} ${years === 1 ? 'year' : 'years'}`, rest && `${rest} ${rest === 1 ? 'month' : 'months'}`]
+        .filter(Boolean).join(' ');
+    };
+
+    const axis = document.createElement('div');
+    axis.className = 'trace-axis';
+    axis.setAttribute('aria-hidden', 'true');
+    for (let year = Math.ceil(start / 12); year * 12 < now; year += 1) {
+      const tick = document.createElement('span');
+      tick.style.left = percent(year * 12);
+      // The newest year can sit too close to the edge to label.
+      tick.textContent = now - year * 12 > 2 ? year : '';
+      axis.append(tick);
+    }
+    trace.parentElement.prepend(axis);
+
+    const drawings = [];
+    rows.forEach((row) => {
+      const from = toMonths(row.dataset.from);
+      const to = row.dataset.to ? toMonths(row.dataset.to) + 1 : now;
+      const track = document.createElement('div');
+      track.className = 'track';
+      const bar = document.createElement('span');
+      bar.className = row.dataset.to ? 'bar' : 'bar running';
+      bar.style.left = percent(from);
+      const label = document.createElement('span');
+      label.className = 'bar-label';
+      const share = (to - from) / (now - start);
+      if (share > 0.2) {
+        // Inside its bar, so the bar uncovers it.
+        bar.append(label);
+      } else {
+        // Too short to hold its label, so the label sits after it, or before it near the edge.
+        label.classList.add('outside');
+        if ((to - start) / (now - start) < 0.75) label.style.left = percent(to);
+        else label.style.right = `calc(100% - ${percent(from)})`;
+        track.append(label);
+      }
+      track.prepend(bar);
+      row.append(track);
+
+      // Draws the job up to a share of its length, with the label counting along.
+      let drawn = -1;
+      drawings.push((progress) => {
+        if (progress === drawn) return;
+        drawn = progress;
+        bar.style.width = `${share * progress * 100}%`;
+        const months = Math.max(1, Math.round((to - from) * progress));
+        label.textContent = describe(months) + (row.dataset.to || progress < 1 ? '' : ' so far');
+        row.style.setProperty('--drawn', progress.toFixed(3));
+        row.classList.toggle('complete', progress === 1);
+      });
+    });
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      drawings.forEach((draw) => draw(1));
+      return;
+    }
+
+    // Each bar follows the scroll: it starts as its row comes up from the bottom and is done by mid-screen.
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const height = window.innerHeight;
+      rows.forEach((row, index) => {
+        const top = row.getBoundingClientRect().top;
+        const progress = (height * 0.9 - top) / (height * 0.45);
+        drawings[index](Math.min(Math.max(progress, 0), 1));
+      });
+    };
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
   }
 
   function initContactForm() {
@@ -667,6 +824,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const SECTIONS = {
       home: 'home',
+      search: 'search',
       about: 'about',
       focus: 'systems',
       systems: 'systems',
@@ -676,21 +834,36 @@ document.addEventListener('DOMContentLoaded', () => {
       projects: 'projects',
       contact: 'contact'
     };
-    const NAVIGATION_PATTERN = /^(?:(?:please\s+)?(?:go to|take me to|navigate to|jump to|scroll to|open|show(?: me)?)\s+)?(?:the\s+|your\s+|his\s+)?(home|about|focus|systems|skills|experience|education|projects|contact)(?:\s+(?:section|page))?[\s.!]*$/i;
+    const NAVIGATION_PATTERN = /^(?:(?:please\s+)?(?:go to|take me to|navigate to|jump to|scroll to|open|show(?: me)?)\s+)?(?:the\s+|your\s+|his\s+)?(home|search|about|focus|systems|skills|experience|education|projects|contact)(?:\s+(?:section|page))?[\s.!]*$/i;
     const GREETING_PATTERN = /^(?:hi|hello|hey|hii+|greetings|namaste)(?:\s+there)?[\s.!]*$/i;
+
+    // Where the chat is a sheet from the bottom of the screen (see chat.css).
+    const SHEET = window.matchMedia('(max-width: 600px), (max-height: 500px)');
+
+    const HEADER_SPACE = 128;
+
+    // Projects a reply can link to, from the data behind the search graph.
+    const linkable = JSON.parse(document.getElementById('graphData').textContent)
+      .filter((item) => item.kind === 'project' && item.href.startsWith('#project-'));
 
     const openPanel = () => {
       panel.classList.add('active');
       document.body.classList.add('chat-open');
-      button.style.display = 'none';
+      button.classList.add('seen');
+      const time = document.getElementById('chatTime');
+      if (!time.textContent) {
+        const today = document.createElement('b');
+        today.textContent = 'Today';
+        time.append(today, ` ${new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`);
+      }
       // On phones the keyboard would cover the sheet as it opens, so focus waits for a tap.
-      if (window.matchMedia('(min-width: 601px) and (min-height: 501px)').matches) input.focus();
+      if (!SHEET.matches) input.focus();
     };
 
     const closePanel = () => {
       panel.classList.remove('active');
       document.body.classList.remove('chat-open');
-      button.style.display = 'flex';
+      if (panel.contains(document.activeElement)) button.focus({ preventScroll: true });
     };
 
     const addMessage = (text, sender) => {
@@ -707,6 +880,62 @@ document.addEventListener('DOMContentLoaded', () => {
       return { wrapper, paragraph };
     };
 
+    // Turns email and web addresses in a reply into links.
+    const setLinkedText = (paragraph, text) => {
+      const ADDRESS = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?:https?:\/\/)?(?:[\w-]+\.)+(?:com|in|org|app|dev|io)(?:\/[\w./-]*[\w/-])?)/gi;
+      const parts = text.split(ADDRESS).map((part, index) => {
+        if (index % 2 === 0) return part;
+        const link = document.createElement('a');
+        link.textContent = part;
+        if (part.includes('@')) {
+          link.href = `mailto:${part}`;
+        } else {
+          link.href = part.startsWith('http') ? part : `https://${part}`;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        return link;
+      });
+      paragraph.replaceChildren(...parts);
+    };
+
+    // Shows a card for the first two projects a reply names; tapping one goes there.
+    const addProjectCards = (text) => {
+      const position = (project) => text.search(new RegExp(`\\b${project.name}\\b`, 'i'));
+      const named = linkable.filter((project) => position(project) >= 0)
+        .sort((a, b) => position(a) - position(b)).slice(0, 2);
+      named.forEach((project) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'chat-card';
+        const image = document.createElement('img');
+        image.src = document.querySelector(`${project.href} .showcase-img`).getAttribute('src');
+        image.alt = '';
+        const title = document.createElement('strong');
+        title.textContent = project.name;
+        const about = document.createElement('span');
+        about.textContent = project.about;
+        card.append(image, title, about);
+        card.addEventListener('click', () => {
+          if (SHEET.matches) closePanel();
+          document.dispatchEvent(new CustomEvent('reveal', { detail: project.href.slice(1) }));
+        });
+        const wrapper = document.createElement('div');
+        wrapper.className = 'message bot-message';
+        wrapper.append(card);
+        messages.append(wrapper);
+      });
+    };
+
+    // "Delivered" sits under the newest question only, once its answer is back.
+    const markDelivered = () => {
+      messages.querySelector('.chat-receipt')?.remove();
+      const receipt = document.createElement('p');
+      receipt.className = 'chat-receipt';
+      receipt.textContent = 'Delivered';
+      [...messages.querySelectorAll('.user-message')].pop()?.after(receipt);
+    };
+
     const navigateTo = (sectionId) => {
       const target = document.getElementById(sectionId);
       if (!target) return;
@@ -714,10 +943,19 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(closePanel, 800);
     };
 
-    const askAssistant = async (question) => {
+    const showTyping = () => {
       const pending = addMessage('', 'bot');
       pending.wrapper.classList.add('pending');
-      pending.paragraph.innerHTML = '<span class="loader4 loader-sm" role="img" aria-label="Thinking"><span></span><span></span><span></span><span></span></span>';
+      pending.paragraph.innerHTML = '<span class="typing" role="img" aria-label="Typing"><i></i><i></i><i></i></span>';
+      return pending;
+    };
+    // Long enough for the dots to wave once, even when the answer is instant.
+    const TYPING_MS = 900;
+    const pause = (time) => new Promise((resolve) => { setTimeout(resolve, time); });
+
+    const askAssistant = async (question) => {
+      const pending = showTyping();
+      const shown = pause(TYPING_MS);
       sendButton.disabled = true;
 
       try {
@@ -727,28 +965,45 @@ document.addEventListener('DOMContentLoaded', () => {
           body: JSON.stringify({ message: question }),
           signal: AbortSignal.timeout(CHAT_TIMEOUT_MS)
         });
-        const data = await response.json();
-        pending.paragraph.textContent = data.message || data.error || 'Could you rephrase that?';
+        const reply = response.status === 429
+          ? 'That was a lot of questions at once. Try again in a minute.'
+          : await response.json().then((data) => data.message || data.error || 'Could you rephrase that?');
+        await shown;
+        setLinkedText(pending.paragraph, reply);
+        markDelivered();
+        addProjectCards(reply);
       } catch (error) {
         console.error('Chat failed:', error);
         pending.paragraph.textContent = OPENED_AS_FILE
           ? OPENED_AS_FILE_MESSAGE
-          : `I'm having trouble connecting right now. You can reach Aaryan at ${CONTACT_EMAIL}.`;
+          : '';
+        if (!OPENED_AS_FILE) setLinkedText(pending.paragraph, `I can't connect right now. You can email Aaryan at ${CONTACT_EMAIL}.`);
       } finally {
         pending.wrapper.classList.remove('pending');
         sendButton.disabled = false;
-        messages.scrollTop = messages.scrollHeight;
+        // A long reply opens at the question, not at its last line.
+        const questionTop = [...messages.querySelectorAll('.user-message')].pop().offsetTop;
+        messages.scrollTo({ top: questionTop - HEADER_SPACE, behavior: 'smooth' });
       }
     };
+
+    // The send button only appears once there is something to send.
+    const syncSend = () => sendButton.classList.toggle('ready', Boolean(input.value.trim()));
 
     const handleMessage = () => {
       const question = input.value.trim();
       if (!question || sendButton.disabled) return;
       addMessage(question, 'user');
       input.value = '';
+      syncSend();
 
       if (GREETING_PATTERN.test(question)) {
-        addMessage("Hi there! I'm Aaryan's portfolio assistant. Ask me about hiring him, freelance web projects, or his skills and experience.", 'bot');
+        const pending = showTyping();
+        pause(TYPING_MS).then(() => {
+          pending.wrapper.classList.remove('pending');
+          pending.paragraph.textContent = 'Hi! Ask me about hiring Aaryan, freelance web work, or his skills and experience.';
+          messages.scrollTop = messages.scrollHeight;
+        });
         return;
       }
 
@@ -763,21 +1018,41 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     button.addEventListener('click', openPanel);
+    // Pressing Enter in the search section sends the question here.
+    document.addEventListener('ask', (event) => {
+      openPanel();
+      input.value = event.detail;
+      handleMessage();
+    });
     closeButton.addEventListener('click', closePanel);
     sendButton.addEventListener('click', handleMessage);
     input.addEventListener('keydown', (event) => {
       if (event.key === 'Enter') handleMessage();
     });
+    input.addEventListener('input', syncSend);
 
     document.querySelectorAll('.suggest-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
         if (sendButton.disabled) return;
         input.value = chip.dataset.ask;
         handleMessage();
+        chip.remove();
       });
     });
 
+    // Messages stop above the suggestions, which take one or two rows and shrink as they are used.
+    const footer = panel.querySelector('.chatbot-footer');
+    new ResizeObserver(() => messages.style.setProperty('--footer-height', `${footer.offsetHeight}px`)).observe(footer);
+
     document.getElementById('chatBackdrop').addEventListener('click', closePanel);
+    // A click anywhere outside the chat closes it. The path is read, not the target, because a used suggestion is already gone.
+    document.addEventListener('click', (event) => {
+      if (!panel.classList.contains('active')) return;
+      const path = event.composedPath();
+      if (!path.includes(panel) && !path.includes(button)) closePanel();
+    });
+    document.getElementById('chatbotContact').addEventListener('click', closePanel);
+    initSheet(panel, SHEET, closePanel);
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && panel.classList.contains('active')) closePanel();
     });
@@ -840,6 +1115,47 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Keeps the chat button off the footer, and on touch screens tucks it away while scrolling down.
+  // On phones: drag the chat down by its header to close it, and keep it above the keyboard.
+  function initSheet(panel, sheet, close) {
+    const header = document.getElementById('chatbotHeader');
+    let startY = null;
+    let pull = 0;
+
+    header.addEventListener('pointerdown', (event) => {
+      if (!sheet.matches || event.target.closest('a, button')) return;
+      startY = event.clientY;
+      pull = 0;
+      panel.classList.add('dragging');
+      header.setPointerCapture(event.pointerId);
+    });
+    header.addEventListener('pointermove', (event) => {
+      if (startY === null) return;
+      pull = event.clientY - startY;
+      // Pulling up only gives a little.
+      panel.style.transform = `translateY(${pull > 0 ? pull : pull / 8}px)`;
+    });
+    const release = () => {
+      if (startY === null) return;
+      startY = null;
+      panel.classList.remove('dragging');
+      panel.style.transform = '';
+      if (pull > 110) close();
+    };
+    header.addEventListener('pointerup', release);
+    header.addEventListener('pointercancel', release);
+
+    const view = window.visualViewport;
+    if (!view) return;
+    const fit = () => {
+      const covered = Math.max(0, window.innerHeight - view.height - view.offsetTop);
+      panel.style.setProperty('--keyboard', `${covered > 80 ? covered : 0}px`);
+      panel.style.setProperty('--view-height', `${view.height}px`);
+    };
+    view.addEventListener('resize', fit);
+    view.addEventListener('scroll', fit);
+    fit();
+  }
+
   function initChatDock() {
     const container = document.querySelector('.chatbot-container');
     const button = document.getElementById('chatbotButton');
@@ -853,7 +1169,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let frame = null;
     let revealTimer = null;
 
-    const CLICKABLE = 'a, button, input, textarea, select, label, .vp-controls';
+    // The code sample's tabs also switch by themselves, so the button may rest on them.
+    const CLICKABLE = 'a, button:not(.editor-tabs button), input, textarea, select, label, .vp-controls';
 
     // Where the button sits, from its resolved position, so a tuck animation never skews it.
     const buttonBox = () => {
@@ -885,7 +1202,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const update = () => {
       frame = null;
       const chatOpen = document.body.classList.contains('chat-open');
-      if (chatOpen) {
+      // Beside the tab bar the button has its own place, so it never needs to move.
+      if (TAB_BAR.matches) {
+        lift = 0;
+        container.style.removeProperty('--chat-lift');
+      }
+      if (chatOpen || TAB_BAR.matches) {
         container.classList.remove('tucked', 'blocked');
         return;
       }
