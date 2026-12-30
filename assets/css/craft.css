@@ -1,0 +1,70 @@
+/* ============================================================
+   craft.css
+   Styles for craft.js: the ink theme change, rolling digits and
+   headings that decode from code symbols. Also what keeps phones smooth.
+   ============================================================ */
+
+/* ---------- Ink ---------- */
+::view-transition { pointer-events: none; }
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-inking *,
+.theme-inking *::before,
+.theme-inking *::after { transition: none !important; }
+
+/* ---------- Rolling digits ---------- */
+.metric-badge, .num, #live-clock { font-kerning: none; }
+.roll { white-space: pre-wrap; }
+.roll-digit {
+  position: relative;
+  display: inline-block;
+  margin: 0 -0.08em;
+  padding: 0 0.08em;
+  clip-path: inset(0);
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+.roll-digit > span { opacity: 0; }
+.roll-digit::after {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9" / "";
+  position: absolute;
+  inset: 0 0 auto;
+  text-align: center;
+  white-space: pre;
+  transform: translateY(calc(var(--at) * -100% / 30));
+  transition: transform var(--roll-time, 0.55s) cubic-bezier(0.18, 0.85, 0.25, 1);
+}
+
+/* ---------- Decoding headings ---------- */
+.code-letter { position: relative; -webkit-text-fill-color: transparent; }
+.code-letter::after {
+  content: attr(data-symbol);
+  content: attr(data-symbol) / "";
+  position: absolute;
+  bottom: 0.12em;
+  left: 50%;
+  color: var(--text-secondary);
+  font: 600 0.72em/1.4 Consolas, Menlo, 'DejaVu Sans Mono', monospace;
+  letter-spacing: 0;
+  -webkit-text-fill-color: currentColor;
+  transform: translateX(-50%);
+}
+.code-letter.next::after { color: var(--accent); }
+
+/* ---------- Smooth scrolling on phones ---------- */
+.resting *,
+.resting *::before,
+.resting *::after { animation-play-state: paused !important; }
+
+@media (hover: none), (pointer: coarse) {
+  /* One of these sits on every project picture, and blurring what is behind it on each frame is slow. */
+  .play-pill { background: rgba(20, 20, 22, 0.86); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+@media print {
+  .roll-digit > span { opacity: 1; }
+  .roll-digit::after, .code-letter::after { display: none; }
+  .code-letter { -webkit-text-fill-color: currentColor; }
+}

@@ -14,10 +14,8 @@
     content="Backend and AI projects: RAG pipelines, recommendation engines and APIs.">
   <meta property="og:url" content="https://aaryan-gole.netlify.app/">
   <meta property="og:image" content="https://aaryan-gole.netlify.app/assets/img/acg.jpeg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap"
-    rel="stylesheet">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/sections.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
@@ -27,9 +25,10 @@
   <link rel="stylesheet" href="assets/css/stack.css">
   <link rel="stylesheet" href="assets/css/chat.css">
   <link rel="stylesheet" href="assets/css/ios.css">
+  <link rel="stylesheet" href="assets/css/craft.css">
+  <link rel="stylesheet" href="assets/css/theatre.css">
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css">
-  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=2" />
+  <link rel="icon" type="image/png" href="assets/img/favicon-96.png" />
 </head>
 
 <body>
@@ -90,13 +89,13 @@
           <span class="tech-badge">data science</span>
         </div>
 
-        <span class="hello-text">Hello <img class="hi-wave" src="assets/img/hi.gif" alt="" width="64" height="62" decoding="async">, I'm</span>
+        <span class="hello-text">Hello <img class="hi-wave" src="assets/img/hi.webp" alt="" width="64" height="62" decoding="async">, I'm</span>
         <h1><span class="highlight-scroll">Aaryan</span><br><span class="name-accent">Gole.</span></h1>
 
         <div class="hero-pic-mobile">
           <div class="hero-image-card">
             <div class="image-clip">
-              <img src="assets/img/acg.jpeg" alt="Aaryan Gole" loading="lazy" decoding="async">
+              <img src="assets/img/acg-1000.webp" srcset="assets/img/acg-640.webp 640w, assets/img/acg-1000.webp 1000w" sizes="(max-width: 820px) 240px, 470px" alt="Aaryan Gole" decoding="async">
             </div>
             <div class="profile-badge badge-1">
               <span class="badge-icon">💭</span>
@@ -129,7 +128,7 @@
         <div class="hero-image-card">
           <div class="image-clip">
             <div class="image-glow"></div>
-            <img src="assets/img/acg.jpeg" alt="Aaryan Gole">
+            <img src="assets/img/acg-1000.webp" srcset="assets/img/acg-640.webp 640w, assets/img/acg-1000.webp 1000w" sizes="(max-width: 820px) 240px, 470px" alt="Aaryan Gole" fetchpriority="high">
           </div>
           <div class="profile-badge badge-1">
             <span class="badge-icon">💭</span>
@@ -333,7 +332,7 @@
               <div>
                 <h3>Outreach Lead</h3>
                 <p class="trace-where">Microsoft Learn Students Club, VCET, Jul 2024 to Jun 2026</p>
-                <p>Started as an Outreach Associate and became Lead within 14 months. Led outreach for 4+ technical events, including Coherence ’26, a national hackathon with 774 registrations.</p>
+                <p>Started as an Outreach Associate and became Lead within 14 months. Led outreach for 4+ technical events, including Coherence ’26, a national hackathon with <span class="num">774</span> registrations.</p>
                 <div class="timeline-tags">
                   <span>Leadership</span>
                   <span>Partnerships</span>
@@ -359,7 +358,7 @@
               <div>
                 <h3>B.E. in AI and Data Science</h3>
                 <p class="trace-where">VCET, Vasai, Nov 2022 to Jun 2026</p>
-                <p>CGPA 8.27 out of 10.</p>
+                <p>CGPA <span class="num">8.27</span> out of 10.</p>
                 <div class="timeline-tags">
                   <span>Data Analysis</span>
                   <span>AI</span>
@@ -386,8 +385,8 @@
         <div class="certifications schooling">
           <h3><i class="bx bxs-graduation"></i> School</h3>
           <ul>
-            <li><i class="bx bxs-award"></i> <span>Class X (CBSE), 2020: 94.20%, School Rank 2, and a CBSE Certificate of Merit (top 0.1% nationally in English)</span></li>
-            <li><i class="bx bxs-medal"></i> <span>Class XII (CBSE, Science PCM), 2022: 74.00%</span></li>
+            <li><i class="bx bxs-award"></i> <span>Class X (CBSE), 2020: <span class="num">94.20%</span>, School Rank 2, and a CBSE Certificate of Merit (top 0.1% nationally in English)</span></li>
+            <li><i class="bx bxs-medal"></i> <span>Class XII (CBSE, Science PCM), 2022: <span class="num">74.00%</span></span></li>
           </ul>
         </div>
 
@@ -417,7 +416,7 @@
             <button class="filter-btn active" data-filter="top">Top Systems</button>
             <button class="filter-btn" data-filter="all">All Projects</button>
             <button class="filter-btn" data-filter="research">Research</button>
-            <button class="filter-btn" data-filter="extra">Extra</button>
+            <button class="filter-btn" data-filter="extra">Personal</button>
           </div>
           <nav class="projects-nav">
             <div role="button" tabindex="0" class="nav-item-wrapper active" data-project="1">
@@ -478,7 +477,7 @@
         <div class="project-showcase" id="project-1" data-project="1" data-category="research" data-priority="top">
           <div class="showcase-visual">
             <div class="video-container" data-video="assets/videos/lawpal-demo.mp4">
-              <img src="assets/img/lawpal.jpg" alt="LawPal" class="showcase-img" loading="lazy" decoding="async">
+              <img src="assets/img/lawpal.webp" srcset="assets/img/lawpal-760.webp 760w, assets/img/lawpal.webp 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="LawPal" class="showcase-img" loading="lazy" decoding="async">
               <video muted loop playsinline preload="none"></video>
               <button type="button" class="play-overlay-v2" aria-label="Play LawPal demo video">
                 <span class="play-pill">
@@ -527,7 +526,7 @@
         <div class="project-showcase" id="project-2" data-project="2" data-category="research" data-priority="top">
           <div class="showcase-visual">
             <div class="video-container" data-video="assets/videos/optiresume-demo.mp4">
-              <img src="assets/img/optiresume.jpg" alt="OptiResume-AI" class="showcase-img" loading="lazy" decoding="async">
+              <img src="assets/img/optiresume.webp" srcset="assets/img/optiresume-760.webp 760w, assets/img/optiresume.webp 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="OptiResume-AI" class="showcase-img" loading="lazy" decoding="async">
               <video muted loop playsinline preload="none"></video>
               <button type="button" class="play-overlay-v2" aria-label="Play OptiResume-AI demo video">
                 <span class="play-pill">
@@ -576,7 +575,7 @@
         <div class="project-showcase" id="project-11" data-project="11" data-category="research" data-priority="top">
           <div class="showcase-visual">
             <div class="video-container" data-video="assets/videos/rasoiq-demo.mp4">
-              <img src="assets/img/rasoiq.jpg" alt="RasoIQ" class="showcase-img" loading="lazy" decoding="async">
+              <img src="assets/img/rasoiq.webp" srcset="assets/img/rasoiq-760.webp 760w, assets/img/rasoiq.webp 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="RasoIQ" class="showcase-img" loading="lazy" decoding="async">
               <video muted loop playsinline preload="none"></video>
               <button type="button" class="play-overlay-v2" aria-label="Play RasoIQ demo video">
                 <span class="play-pill">
@@ -628,7 +627,7 @@
         <div class="project-showcase" id="project-3" data-project="3" data-category="extra">
           <div class="showcase-visual">
             <div class="video-container" data-video="assets/videos/finslash-demo.mp4">
-              <img src="assets/img/finslash.jpg" alt="FinSlash" class="showcase-img" loading="lazy" decoding="async">
+              <img src="assets/img/finslash.webp" srcset="assets/img/finslash-760.webp 760w, assets/img/finslash.webp 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="FinSlash" class="showcase-img" loading="lazy" decoding="async">
               <video muted loop playsinline preload="none"></video>
               <button type="button" class="play-overlay-v2" aria-label="Play FinSlash demo video">
                 <span class="play-pill">
@@ -640,7 +639,7 @@
           </div>
           <div class="showcase-info">
             <div class="info-content">
-              <span class="info-tag">Extra-Curricular</span>
+              <span class="info-tag">Personal Project</span>
               <h3>FinSlash</h3>
               <p class="project-summary">A dashboard that helps lenders judge how risky a loan applicant is, with a model that can explain its decision.</p>
               <div class="showcase-tags">
@@ -674,7 +673,7 @@
         <div class="project-showcase" id="project-4" data-project="4" data-category="research" data-priority="top">
           <div class="showcase-visual">
             <div class="video-container" data-video="assets/videos/rento-demo.mp4">
-              <img src="assets/img/rento.jpg" alt="Rento" class="showcase-img" loading="lazy" decoding="async">
+              <img src="assets/img/rento.webp" srcset="assets/img/rento-760.webp 760w, assets/img/rento.webp 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="Rento" class="showcase-img" loading="lazy" decoding="async">
               <video muted loop playsinline preload="none"></video>
               <button type="button" class="play-overlay-v2" aria-label="Play Rento demo video">
                 <span class="play-pill">
@@ -726,7 +725,7 @@
         <div class="project-showcase" id="project-5" data-project="5" data-category="research">
           <div class="showcase-visual">
             <div class="video-container" data-video="assets/videos/cinesleuth-demo.mp4">
-              <img src="assets/img/cinesleuth.jpg" alt="CineSLEUTH" class="showcase-img" loading="lazy" decoding="async">
+              <img src="assets/img/cinesleuth.webp" srcset="assets/img/cinesleuth-760.webp 760w, assets/img/cinesleuth.webp 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="CineSLEUTH" class="showcase-img" loading="lazy" decoding="async">
               <video muted loop playsinline preload="none"></video>
               <button type="button" class="play-overlay-v2" aria-label="Play CineSLEUTH demo video">
                 <span class="play-pill">
@@ -773,7 +772,7 @@
         <div class="project-showcase" id="project-6" data-project="6" data-category="extra" data-priority="top">
           <div class="showcase-visual">
             <div class="video-container" data-video="assets/videos/drivesense-demo.mp4">
-              <img src="assets/img/drivesense.jpg" alt="DriveSense" class="showcase-img" loading="lazy" decoding="async">
+              <img src="assets/img/drivesense.webp" srcset="assets/img/drivesense-760.webp 760w, assets/img/drivesense.webp 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="DriveSense" class="showcase-img" loading="lazy" decoding="async">
               <video muted loop playsinline preload="none"></video>
               <button type="button" class="play-overlay-v2" aria-label="Play DriveSense demo video">
                 <span class="play-pill">
@@ -785,7 +784,7 @@
           </div>
           <div class="showcase-info">
             <div class="info-content">
-              <span class="info-tag">Extra-Curricular</span>
+              <span class="info-tag">Personal Project</span>
               <h3>DriveSense</h3>
               <p class="project-summary">Watches the driver through a webcam for signs of distress, and plays calming music when it sees them.</p>
               <div class="project-impact-metrics">
@@ -821,7 +820,7 @@
         <div class="project-showcase" id="project-12" data-project="12" data-category="extra" data-priority="top">
           <div class="showcase-visual">
             <div class="video-container" data-video="assets/videos/limelight-demo.mp4">
-              <img src="assets/img/limelight.jpg" alt="Limelight" class="showcase-img" loading="lazy" decoding="async">
+              <img src="assets/img/limelight.webp" srcset="assets/img/limelight-760.webp 760w, assets/img/limelight.webp 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="Limelight" class="showcase-img" loading="lazy" decoding="async">
               <video muted loop playsinline preload="none"></video>
               <button type="button" class="play-overlay-v2" aria-label="Play Limelight demo video">
                 <span class="play-pill">
@@ -833,7 +832,7 @@
           </div>
           <div class="showcase-info">
             <div class="info-content">
-              <span class="info-tag">Extra-Curricular</span>
+              <span class="info-tag">Personal Project</span>
               <h3>Limelight <span class="vibe-tag">Vibe-coded</span></h3>
               <p class="project-summary">A Windows app that gives whatever you’re playing moving album art, word-by-word lyrics and a light around the edge of the screen. I vibe-coded it: I directed it and AI wrote the code.</p>
               <div class="project-impact-metrics">
@@ -870,7 +869,7 @@
         <div class="project-showcase" id="project-7" data-project="7" data-category="extra">
           <div class="showcase-visual">
             <div class="video-container" data-video="assets/videos/arcadepy-demo.mp4">
-              <img src="assets/img/arcadepy.jpg" alt="ArcadePy" class="showcase-img" loading="lazy" decoding="async">
+              <img src="assets/img/arcadepy.webp" srcset="assets/img/arcadepy-760.webp 760w, assets/img/arcadepy.webp 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="ArcadePy" class="showcase-img" loading="lazy" decoding="async">
               <video muted loop playsinline preload="none"></video>
               <button type="button" class="play-overlay-v2" aria-label="Play ArcadePy demo video">
                 <span class="play-pill">
@@ -882,7 +881,7 @@
           </div>
           <div class="showcase-info">
             <div class="info-content">
-              <span class="info-tag">Extra-Curricular</span>
+              <span class="info-tag">Personal Project</span>
               <h3>ArcadePy</h3>
               <p class="project-summary">Four small Python games in one launcher, with keyboard controls.</p>
               <div class="showcase-tags">
@@ -911,7 +910,7 @@
         <div class="project-showcase" id="project-8" data-project="8" data-category="extra">
           <div class="showcase-visual">
             <div class="video-container" data-video="assets/videos/cc-demo.mp4">
-              <img src="assets/img/cc.jpg" alt="Collatz" class="showcase-img" loading="lazy" decoding="async">
+              <img src="assets/img/cc.webp" srcset="assets/img/cc-760.webp 760w, assets/img/cc.webp 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="Collatz" class="showcase-img" loading="lazy" decoding="async">
               <video muted loop playsinline preload="none"></video>
               <button type="button" class="play-overlay-v2" aria-label="Play Collatz demo video">
                 <span class="play-pill">
@@ -923,7 +922,7 @@
           </div>
           <div class="showcase-info">
             <div class="info-content">
-              <span class="info-tag">Extra-Curricular</span>
+              <span class="info-tag">Personal Project</span>
               <h3>Collatz Conjecture</h3>
               <p class="project-summary">Give it a number and it draws the path that number takes under the 3x + 1 rule.</p>
               <div class="showcase-tags">
@@ -953,7 +952,7 @@
         <div class="project-showcase" id="project-9" data-project="9" data-category="extra">
           <div class="showcase-visual">
             <div class="video-container" data-video="assets/videos/cgpacalc-demo.mp4">
-              <img src="assets/img/cgpa.jpg" alt="CGPA Calculator" class="showcase-img" loading="lazy" decoding="async">
+              <img src="assets/img/cgpa.webp" srcset="assets/img/cgpa-760.webp 760w, assets/img/cgpa.webp 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="CGPA Calculator" class="showcase-img" loading="lazy" decoding="async">
               <video muted loop playsinline preload="none"></video>
               <button type="button" class="play-overlay-v2" aria-label="Play CGPA Calculator demo video">
                 <span class="play-pill">
@@ -965,7 +964,7 @@
           </div>
           <div class="showcase-info">
             <div class="info-content">
-              <span class="info-tag">Extra-Curricular</span>
+              <span class="info-tag">Personal Project</span>
               <h3>CGPA Calculator</h3>
               <p class="project-summary">Works out CGPA for Mumbai University students, shows the trend across semesters, and helps plan for a target.</p>
               <div class="showcase-tags">
@@ -999,7 +998,7 @@
         <div class="project-showcase" id="project-10" data-project="10" data-category="extra">
           <div class="showcase-visual">
             <div class="video-container" data-video="assets/videos/lume-demo.mp4">
-              <img src="assets/img/lume.jpg" alt="LUME" class="showcase-img" loading="lazy" decoding="async">
+              <img src="assets/img/lume.webp" srcset="assets/img/lume-760.webp 760w, assets/img/lume.webp 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="LUME" class="showcase-img" loading="lazy" decoding="async">
               <video muted loop playsinline preload="none"></video>
               <button type="button" class="play-overlay-v2" aria-label="Play LUME demo video">
                 <span class="play-pill">
@@ -1011,7 +1010,7 @@
           </div>
           <div class="showcase-info">
             <div class="info-content">
-              <span class="info-tag">Extra-Curricular</span>
+              <span class="info-tag">Personal Project</span>
               <h3>LUME</h3>
               <p class="project-summary">Give it a photo and it writes a meme caption for it, using Llama Vision on Groq.</p>
               <div class="showcase-tags">
@@ -1055,7 +1054,7 @@
 
       <div class="contact-container">
         <div class="contact-info">
-          <h3 class="connect-title"><img class="connect-gif" src="assets/img/handshake.gif" alt="" width="150" height="70" loading="lazy" decoding="async"> Let's connect!</h3>
+          <h3 class="connect-title"><img class="connect-gif" src="assets/img/handshake.webp" alt="" width="150" height="70" loading="lazy" decoding="async"> Let's connect!</h3>
           <p>I'd like to hear about new projects and roles. Send me a message here, or use any of these.</p>
 
           <div class="contact-links">
@@ -1253,6 +1252,8 @@
   <script src="assets/js/graph.js" defer></script>
   <script src="assets/js/scroll.js" defer></script>
   <script src="assets/js/stack.js" defer></script>
+  <script src="assets/js/craft.js" defer></script>
+  <script src="assets/js/theatre.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 
 </body>

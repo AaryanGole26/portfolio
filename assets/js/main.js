@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initClock();
   initChatDock();
   initReveal();
+  initResting();
 
   function initFadeIn() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -81,11 +82,12 @@ document.addEventListener('DOMContentLoaded', () => {
     syncThemeColor();
 
     toggle.addEventListener('change', () => {
-      const isLight = !toggle.checked;
-      document.body.classList.toggle('light-mode', isLight);
-      syncThemeColor();
+      window.craft.inkWipe(toggle.parentElement, () => {
+        document.body.classList.toggle('light-mode', !toggle.checked);
+        syncThemeColor();
+      });
       try {
-        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        localStorage.setItem('theme', toggle.checked ? 'dark' : 'light');
       } catch {
         // The choice still applies to this visit when storage is blocked.
       }
@@ -94,7 +96,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function initPreloader() {
     const preloader = document.querySelector('.preloader');
-    const hide = () => preloader.classList.add('done');
+    const hide = () => {
+      preloader.classList.add('done');
+      document.dispatchEvent(new CustomEvent('page-shown'));
+    };
     window.addEventListener('load', hide, { once: true });
     // Slow fonts or icons from a CDN should never hold the page back.
     setTimeout(hide, 1500);
@@ -440,8 +445,17 @@ document.addEventListener('DOMContentLoaded', () => {
         label.textContent = 'Couldn’t load, retry';
       };
 
+      // Resting the mouse on a demo starts loading it, so it plays at once when clicked.
+      overlay.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        loadSource();
+        video.preload = 'auto';
+      });
+
       overlay.addEventListener('click', () => {
         pauseAll(container);
+        // The demo opens in front of the page, with the project's details next to it.
+        window.theatre.open(container);
         label.textContent = defaultLabel;
         if (poster) video.poster = poster.currentSrc || poster.src;
         loadSource();
@@ -498,6 +512,9 @@ document.addEventListener('DOMContentLoaded', () => {
     let visibleCards = cards;
     let activeId = null;
     let layoutFrame = null;
+    let tops = [];
+    let screenWidth = window.innerWidth;
+    let screenHeight = window.innerHeight;
 
     const listTop = () => list.getBoundingClientRect().top + window.scrollY;
 
@@ -517,27 +534,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const stickLimit = () => (isStackedLayout() ? 0 : nav.getBoundingClientRect().bottom + 10);
 
     // A card taller than the screen scrolls to its bottom edge before it sticks.
+    // Runs when sizes change, never while scrolling. Every measurement is taken before the next change.
     const updateStickyOffsets = () => {
       const spare = Math.min(...visibleCards.map((card) => {
         const info = card.querySelector('.showcase-info');
         const { paddingTop, paddingBottom } = getComputedStyle(info);
-        return window.innerHeight - info.firstElementChild.offsetHeight - parseFloat(paddingTop) - parseFloat(paddingBottom) - 1;
+        return screenHeight - info.firstElementChild.offsetHeight - parseFloat(paddingTop) - parseFloat(paddingBottom) - 1;
       }));
-      list.style.setProperty('--visual-height', `${Math.round(Math.min(Math.max(spare, 220), window.innerHeight * 0.54))}px`);
+      list.style.setProperty('--visual-height', `${Math.round(Math.min(Math.max(spare, 220), screenHeight * 0.54))}px`);
 
+      const limit = stickLimit();
+      const lowest = screenHeight - tabBarSpace();
+      const heights = visibleCards.map((card) => card.offsetHeight);
       visibleCards.forEach((card, index) => {
-        const offset = Math.min(stickLimit(), window.innerHeight - tabBarSpace() - card.offsetHeight);
-        const previousHeight = index ? visibleCards[index - 1].offsetHeight : 0;
-        card.style.setProperty('--stick-top', `${offset}px`);
-        card.style.setProperty('--previous-height', `${previousHeight}px`);
+        card.style.setProperty('--stick-top', `${Math.min(limit, lowest - heights[index])}px`);
+        card.style.setProperty('--previous-height', `${index ? heights[index - 1] : 0}px`);
       });
+      const start = listTop();
+      tops = cardTops().map((top) => top - start);
     };
 
     const syncActiveProject = () => {
       if (!visibleCards.length) return;
-      const probe = window.scrollY + window.innerHeight * 0.4;
+      // The list can move when something above it changes size, so its place is read fresh.
+      const probe = window.innerHeight * 0.4 - list.getBoundingClientRect().top;
       let activeIndex = 0;
-      cardTops().forEach((top, index) => {
+      tops.forEach((top, index) => {
         if (top <= probe) activeIndex = index;
       });
 
@@ -546,6 +568,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (id === activeId) return;
 
       activeId = id;
+      cards.forEach((card) => card.classList.toggle('current', card === activeCard));
       sideItems.forEach((item) => item.classList.toggle('active', item.dataset.project === id));
       // A stuck card stays "in view" beneath the next one, so its video is paused here.
       if (getComputedStyle(activeCard).position === 'sticky') videos.pauseAll(activeCard.querySelector('.video-container'));
@@ -558,6 +581,24 @@ document.addEventListener('DOMContentLoaded', () => {
         updateStickyOffsets();
         syncActiveProject();
       });
+    };
+
+    let scrollFrame = null;
+    const scheduleActiveProject = () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = null;
+        syncActiveProject();
+      });
+    };
+
+    // Phones change height as the address bar slides away. Resizing the cards for that would make them jump mid-scroll.
+    const touch = window.matchMedia('(hover: none), (pointer: coarse)');
+    const onResize = () => {
+      if (touch.matches && window.innerWidth === screenWidth) return;
+      screenWidth = window.innerWidth;
+      screenHeight = window.innerHeight;
+      scheduleLayoutUpdate();
     };
 
     // The white thumb slides between the filters.
@@ -639,8 +680,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const resizeObserver = new ResizeObserver(scheduleLayoutUpdate);
     cards.forEach((card) => resizeObserver.observe(card));
-    window.addEventListener('resize', scheduleLayoutUpdate);
-    window.addEventListener('scroll', scheduleLayoutUpdate, { passive: true });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('scroll', scheduleActiveProject, { passive: true });
 
     return {
       // Scrolls to a project, showing every project first if the current filter hides it.
@@ -658,6 +699,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (project) projects.reveal(project[1]);
       else document.getElementById(event.detail)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+  }
+
+  // Looping animations pause in sections that are off screen, so the phone only draws what you can see.
+  function initResting() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => target.classList.toggle('resting', !isIntersecting));
+    }, { rootMargin: '120px 0px' });
+    document.querySelectorAll('section[id]').forEach((section) => observer.observe(section));
   }
 
   // Draws each job as a span on a shared time axis, the way a request trace does.
@@ -724,7 +773,7 @@ document.addEventListener('DOMContentLoaded', () => {
         drawn = progress;
         bar.style.width = `${share * progress * 100}%`;
         const months = Math.max(1, Math.round((to - from) * progress));
-        label.textContent = describe(months) + (row.dataset.to || progress < 1 ? '' : ' so far');
+        window.craft.rollTo(label, describe(months) + (row.dataset.to || progress < 1 ? '' : ' so far'));
         row.style.setProperty('--drawn', progress.toFixed(3));
         row.classList.toggle('complete', progress === 1);
       });
@@ -740,8 +789,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const update = () => {
       queued = false;
       const height = window.innerHeight;
-      rows.forEach((row, index) => {
-        const top = row.getBoundingClientRect().top;
+      const tops = rows.map((row) => row.getBoundingClientRect().top);
+      tops.forEach((top, index) => {
         const progress = (height * 0.9 - top) / (height * 0.45);
         drawings[index](Math.min(Math.max(progress, 0), 1));
       });
@@ -1262,7 +1311,7 @@ document.addEventListener('DOMContentLoaded', () => {
       hour12: true
     });
     const update = () => {
-      clock.textContent = formatter.format(new Date());
+      window.craft.rollTo(clock, formatter.format(new Date()));
     };
     update();
     setInterval(update, 15000);

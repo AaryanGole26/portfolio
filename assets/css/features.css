@@ -362,8 +362,8 @@ body.light-mode .vibe-tag { color: #fff; }
 .flow li:not(:last-child)::after { width: 9px; height: 9px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .flow li { animation: stepLit calc(var(--n) * var(--step) + 1.2s) calc(var(--i) * var(--step)) infinite; }
-  .flow li:not(:last-child)::after { animation: packetAcross calc(var(--n) * var(--step) + 1.2s) calc(var(--i) * var(--step) + 0.25s) infinite linear; }
+  .current .flow li { animation: stepLit calc(var(--n) * var(--step) + 1.2s) calc(var(--i) * var(--step)) infinite; }
+  .current .flow li:not(:last-child)::after { animation: packetAcross calc(var(--n) * var(--step) + 1.2s) calc(var(--i) * var(--step) + 0.25s) infinite linear; }
   @keyframes stepLit { 0% { border-color: var(--edge); } 4%, 12% { border-color: var(--accent); } 24%, 100% { border-color: var(--edge); } }
   @keyframes packetAcross { 0% { opacity: 1; transform: none; } 10% { opacity: 1; transform: translateX(var(--gap)); } 10.1%, 100% { opacity: 0; transform: translateX(var(--gap)); } }
   @keyframes packetDown { 0% { opacity: 1; transform: none; } 10% { opacity: 1; transform: translateY(var(--gap)); } 10.1%, 100% { opacity: 0; transform: translateY(var(--gap)); } }
@@ -376,7 +376,7 @@ body.light-mode .vibe-tag { color: #fff; }
   .flow li:not(:last-child)::before,
   .flow li:not(:last-child)::after { top: calc(100% + 1.5px); left: 22px; }
   .flow li:not(:last-child)::before { width: 1.5px; height: var(--gap); }
-  .flow li:not(:last-child)::after { animation-name: packetDown; }
+  .current .flow li:not(:last-child)::after { animation-name: packetDown; }
 }
 
 .vibe-tag {

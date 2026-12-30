@@ -28,7 +28,7 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
     # Only this site's own code can run. The sha256 is the small theme script at the top of <body> in
     # index.html: if you edit that script, the browser console prints the new value to put here.
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-ei1c7oUypBX2X5uICSvSkOG3W+2S3tJi+3SVMeJS0aQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net/npm/boxicons@2.1.4/; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net/npm/boxicons@2.1.4/; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-ei1c7oUypBX2X5uICSvSkOG3W+2S3tJi+3SVMeJS0aQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"
 
 # Pictures and videos rarely change, so returning visitors reuse them for a day.
 # To replace one sooner, give it a new name or add ?v=2 to its address in index.html.
@@ -41,3 +41,8 @@
   for = "/assets/videos/*"
   [headers.values]
     Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"

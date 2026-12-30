@@ -1,0 +1,108 @@
+/* ============================================================
+   fonts.css
+   The text font and the icons, served from this site so the page
+   waits for no one else. icons.woff2 holds only the Boxicons used here:
+   to add an icon, add its glyph to that file and a line below.
+   ============================================================ */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(../fonts/schibsted-grotesk.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'boxicons';
+  font-weight: normal;
+  font-display: block;
+  src: url(../fonts/icons.woff2) format('woff2');
+}
+
+.bx {
+  display: inline-block;
+  font-family: 'boxicons' !important;
+  font-weight: normal;
+  font-style: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bx-bar-chart-alt-2::before { content: "\e9c6"; }
+.bx-bolt-circle::before { content: "\e9dd"; }
+.bx-bot::before { content: "\e9fa"; }
+.bx-brain::before { content: "\e9ff"; }
+.bx-buildings::before { content: "\ea0c"; }
+.bx-bulb::before { content: "\ea0d"; }
+.bx-camera::before { content: "\ea21"; }
+.bx-check-shield::before { content: "\ea48"; }
+.bx-chevron-down::before { content: "\ea4a"; }
+.bx-chip::before { content: "\ea5a"; }
+.bx-code-curly::before { content: "\ea6b"; }
+.bx-cube::before { content: "\ea8d"; }
+.bx-data::before { content: "\ea95"; }
+.bx-envelope::before { content: "\eac1"; }
+.bx-exit-fullscreen::before { content: "\eacb"; }
+.bx-file::before { content: "\ead5"; }
+.bx-filter-alt::before { content: "\eada"; }
+.bx-fullscreen::before { content: "\eaeb"; }
+.bx-git-compare::before { content: "\eaf2"; }
+.bx-globe::before { content: "\eaf8"; }
+.bx-image-alt::before { content: "\eb1d"; }
+.bx-joystick::before { content: "\eb25"; }
+.bx-layer::before { content: "\eb2e"; }
+.bx-line-chart::before { content: "\eb3a"; }
+.bx-link-external::before { content: "\eb3e"; }
+.bx-lock-alt::before { content: "\eb4a"; }
+.bx-math::before { content: "\e99b"; }
+.bx-microphone::before { content: "\eb89"; }
+.bx-music::before { content: "\eb9c"; }
+.bx-network-chart::before { content: "\eb9e"; }
+.bx-package::before { content: "\eba6"; }
+.bx-palette::before { content: "\eba9"; }
+.bx-pause::before { content: "\ebae"; }
+.bx-play::before { content: "\ebbd"; }
+.bx-scatter-chart::before { content: "\ef1a"; }
+.bx-search::before { content: "\ebf7"; }
+.bx-search-alt-2::before { content: "\ebf9"; }
+.bx-server::before { content: "\ebfd"; }
+.bx-shape-circle::before { content: "\ebfe"; }
+.bx-smile::before { content: "\ec19"; }
+.bx-test-tube::before { content: "\ec43"; }
+.bx-text::before { content: "\ec44"; }
+.bx-timer::before { content: "\ec47"; }
+.bx-trending-up::before { content: "\ec53"; }
+.bx-volume-full::before { content: "\ec74"; }
+.bx-volume-mute::before { content: "\ec76"; }
+.bx-window::before { content: "\ec82"; }
+.bx-window-alt::before { content: "\ec83"; }
+.bx-world::before { content: "\ec8b"; }
+.bxl-aws::before { content: "\e912"; }
+.bxl-css3::before { content: "\e91e"; }
+.bxl-discord-alt::before { content: "\e925"; }
+.bxl-django::before { content: "\e927"; }
+.bxl-docker::before { content: "\e928"; }
+.bxl-git::before { content: "\e939"; }
+.bxl-github::before { content: "\e93a"; }
+.bxl-gmail::before { content: "\e906"; }
+.bxl-google::before { content: "\e93c"; }
+.bxl-html5::before { content: "\e940"; }
+.bxl-javascript::before { content: "\e946"; }
+.bxl-linkedin::before { content: "\e94d"; }
+.bxl-microsoft::before { content: "\e958"; }
+.bxl-python::before { content: "\e966"; }
+.bxl-react::before { content: "\e968"; }
+.bxs-award::before { content: "\ecb2"; }
+.bxs-book-content::before { content: "\ecda"; }
+.bxs-brain::before { content: "\ecea"; }
+.bxs-certification::before { content: "\ed2a"; }
+.bxs-data::before { content: "\ed76"; }
+.bxs-envelope::before { content: "\ed9f"; }
+.bxs-file-doc::before { content: "\edb1"; }
+.bxs-graduation::before { content: "\edd3"; }
+.bxs-medal::before { content: "\ee1b"; }
+.bxs-package::before { content: "\ee5d"; }
+.bxs-phone::before { content: "\ee66"; }

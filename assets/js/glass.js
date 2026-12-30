@@ -2,17 +2,18 @@
 // CSS draws the blur, tint and highlights for every browser (see .liquid in features.css).
 // Only Chromium can bend a backdrop with an SVG filter, so this adds that part there and does nothing elsewhere.
 document.addEventListener('DOMContentLoaded', () => {
-  // The highlight on each rim turns towards the pointer, or with the scroll where there is no pointer.
+  // The highlight on each rim turns towards the pointer. On touch screens it stays still, to keep scrolling smooth.
   const pieces = [...document.querySelectorAll('.liquid')];
   let queued = false;
   let light = null;
   const turnLight = () => {
     queued = false;
-    pieces.forEach((piece) => {
-      const box = piece.getBoundingClientRect();
-      const angle = light
-        ? Math.atan2(light.y - box.top - box.height / 2, light.x - box.left - box.width / 2) * (180 / Math.PI) - 90
-        : 135 + Math.sin(window.scrollY / 260) * 50;
+    // Measured together first: measuring between changes would redo the page's styles for every piece.
+    const boxes = pieces.map((piece) => piece.getBoundingClientRect());
+    pieces.forEach((piece, index) => {
+      const box = boxes[index];
+      if (!box.width || box.bottom < -100 || box.top > window.innerHeight + 100) return;
+      const angle = Math.atan2(light.y - box.top - box.height / 2, light.x - box.left - box.width / 2) * (180 / Math.PI) - 90;
       piece.style.setProperty('--light', `${angle.toFixed(1)}deg`);
     });
   };
@@ -27,12 +28,13 @@ document.addEventListener('DOMContentLoaded', () => {
       light = { x: event.clientX, y: event.clientY };
       queueLight();
     }, { passive: true });
-    window.addEventListener('scroll', () => { if (!light) queueLight(); }, { passive: true });
   }
 
   const chromium = navigator.userAgentData?.brands.some(({ brand }) => brand === 'Chromium');
   const wantsSolid = window.matchMedia('(prefers-reduced-transparency: reduce)').matches;
-  if (!chromium || wantsSolid) return;
+  // Bending the backdrop again on every scrolled frame is too much work for most phones. They keep the plain frosted glass.
+  const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (!chromium || wantsSolid || touch) return;
 
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');

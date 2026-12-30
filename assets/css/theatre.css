@@ -1,0 +1,148 @@
+/* ============================================================
+   theatre.css
+   Demo videos in front of the page (see theatre.js). Computers get the
+   video in the middle with the details on the right, over a dimmed page.
+   Phones and tablets fill the screen: details below the video, or beside
+   it when a phone is on its side.
+   ============================================================ */
+.theatre-open { overflow: hidden; scrollbar-gutter: stable; }
+/* Nothing needs to move behind the video. */
+.theatre-open .projects-list .flow li,
+.theatre-open .projects-list .flow li::after { animation-play-state: paused !important; }
+
+.theatre {
+  --details: clamp(340px, 27vw, 420px);
+  --space: 56px;
+  /* The video is as large as the screen allows, and the details match its height. */
+  --video: min(100vw - var(--details) - var(--space) * 2, (100vh - var(--space) * 2) * 16 / 9);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  overflow: hidden;
+}
+.theatre[open] { display: grid; place-items: center; }
+.theatre::backdrop { background: rgba(0, 0, 0, 0.86); }
+
+.theatre-panel {
+  display: grid;
+  grid-template-columns: var(--video) var(--details);
+  height: max(var(--video) * 9 / 16, min(600px, 100vh - var(--space) * 2));
+}
+.theatre-stage {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 24px 0 0 24px;
+  background: #000;
+  box-shadow: 0 0 120px rgba(255, 255, 255, 0.07);
+}
+
+.theatre-details {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 0 24px 24px 0;
+  background: #161618;
+}
+body.light-mode .theatre-details { background: #fff; }
+.theatre-details .info-content {
+  flex: 1;
+  min-height: 0;
+  padding: 28px 26px 48px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* No scroll bar: the text fades out at the bottom while there is more to read. */
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 44px), transparent);
+}
+.theatre-details .info-content::-webkit-scrollbar { display: none; }
+.theatre-details .info-content h3 { font-size: 30px; }
+.theatre-details .info-content > p { font-size: 15px; }
+.theatre-details .showcase-actions { flex: none; margin: 0; padding: 16px 26px 20px; border-top: 1px solid var(--border-subtle); }
+.theatre-details .btn-action { flex: 1; justify-content: center; }
+
+.theatre-close {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+.theatre-close:hover { background: rgba(255, 255, 255, 0.26); }
+.theatre-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theatre-close svg { width: 20px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
+
+@media (max-width: 1024px), (max-height: 559px) {
+  .theatre::backdrop { background: #000; }
+  .theatre-panel {
+    grid-template: auto minmax(0, 1fr) / 100%;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+  }
+  .theatre-stage {
+    aspect-ratio: 16 / 9;
+    max-height: 60vh;
+    margin-top: env(safe-area-inset-top);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .theatre-details { border-radius: 0; }
+  .theatre-details .info-content { max-width: none; padding: 22px 20px 48px; }
+  .theatre-details .info-content h3 { font-size: 26px; }
+  .theatre-details .showcase-actions { padding: 12px 20px max(14px, env(safe-area-inset-bottom)); }
+  .theatre-close {
+    top: calc(env(safe-area-inset-top) + 10px);
+    right: calc(env(safe-area-inset-right) + 10px);
+    width: 44px;
+    height: 44px;
+    background: rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* A phone on its side: the video takes the height, the details take the rest. */
+@media (max-height: 559px) and (min-aspect-ratio: 4 / 3) {
+  .theatre-panel { grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(240px, 34vw, 340px); }
+  .theatre-stage { aspect-ratio: auto; max-height: none; margin-top: 0; padding-left: env(safe-area-inset-left); }
+  .theatre-details { padding-right: env(safe-area-inset-right); }
+  .theatre-details .info-content { padding: 18px 18px 48px; }
+  .theatre-close { right: calc(env(safe-area-inset-right) + clamp(240px, 34vw, 340px) + 10px); }
+}
+
+/* The site's own pointer sits under a dialog, so the normal one comes back. */
+body.custom-cursor .theatre,
+body.custom-cursor .theatre * { cursor: auto !important; }
+body.custom-cursor .theatre :is(a, button, .vp-progress),
+body.custom-cursor .theatre :is(a, button) * { cursor: pointer !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .theatre::backdrop { animation: theatre-in 0.3s ease; }
+  .theatre-details { animation: details-in 0.5s 0.08s cubic-bezier(0.2, 0.9, 0.25, 1) backwards; }
+  .theatre-close { animation: theatre-in 0.3s 0.2s ease backwards; }
+  .theatre.leaving::backdrop { opacity: 0; transition: opacity 0.28s ease; }
+  .theatre.leaving :is(.theatre-details, .theatre-close) { opacity: 0; transition: opacity 0.14s ease; }
+  @keyframes theatre-in { from { opacity: 0; } }
+  @keyframes details-in { from { opacity: 0; transform: translateX(-60px); } }
+  @keyframes details-up { from { opacity: 0; transform: translateY(60px); } }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 1024px) and (max-aspect-ratio: 4 / 3) {
+  .theatre-details { animation-name: details-up; }
+}

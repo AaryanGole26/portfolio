@@ -61,8 +61,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const cards = [...document.querySelectorAll('.system-card')];
   const tiltCards = (height) => {
     const maxTilt = window.innerWidth < 900 ? 4 : 11;
+    const boxes = cards.map((card) => card.getBoundingClientRect());
     cards.forEach((card, index) => {
-      const box = card.getBoundingClientRect();
+      const box = boxes[index];
       if (box.bottom < -200 || box.top > height + 200) return;
       // -1 above the screen, 0 in the middle, 1 below. The middle fifth counts as straight, for reading.
       const offset = ((box.top + box.height / 2) / height - 0.5) * 2;
