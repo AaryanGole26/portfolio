@@ -1,6 +1,6 @@
 [build]
   # Publish only the site itself, so backend/ and config files are not served.
-  command = "mkdir -p dist && cp -r index.html assets dist/"
+  command = "rm -rf dist && mkdir -p dist && cp -r index.html assets dist/"
   publish = "dist"
 
 [functions]
@@ -15,6 +15,13 @@
   from = "/api/health"
   to = "/.netlify/functions/health"
   status = 200
+  force = true
+
+# The DriveSense demo moved to its own site
+[[redirects]]
+  from = "/drivesense/*"
+  to = "https://drivesense-app.netlify.app/"
+  status = 301
   force = true
 
 # Security Headers
@@ -46,10 +53,3 @@
   for = "/assets/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000"
-
-# The DriveSense demo moved to its own site
-[[redirects]]
-  from = "/drivesense/*"
-  to = "https://drivesense-app.netlify.app/"
-  status = 301
-  force = true
