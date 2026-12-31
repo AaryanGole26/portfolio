@@ -626,8 +626,8 @@
         <!-- Project 3 -->
         <div class="project-showcase" id="project-3" data-project="3" data-category="extra">
           <div class="showcase-visual">
-            <div class="video-container" data-video="assets/videos/finslash-demo.mp4">
-              <img src="assets/img/finslash.webp" srcset="assets/img/finslash-760.webp 760w, assets/img/finslash.webp 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="FinSlash" class="showcase-img" loading="lazy" decoding="async">
+            <div class="video-container" data-video="assets/videos/finslash-demo.mp4?v=2">
+              <img src="assets/img/finslash.webp?v=2" srcset="assets/img/finslash-760.webp?v=2 760w, assets/img/finslash.webp?v=2 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="FinSlash" class="showcase-img" loading="lazy" decoding="async">
               <video muted loop playsinline preload="none"></video>
               <button type="button" class="play-overlay-v2" aria-label="Play FinSlash demo video">
                 <span class="play-pill">
@@ -641,15 +641,21 @@
             <div class="info-content">
               <span class="info-tag">Personal Project</span>
               <h3>FinSlash</h3>
-              <p class="project-summary">A dashboard that helps lenders judge how risky a loan applicant is, with a model that can explain its decision.</p>
-              <div class="showcase-tags">
-                <span><i class="bx bx-line-chart"></i> ML</span><span><i class="bx bx-bar-chart-alt-2"></i> EDA</span><span><i class="bx bx-trending-up"></i> Regression</span><span><i class="bx bx-window-alt"></i> Streamlit</span>
+              <p class="project-summary">Reads loan applications from almost any file, decides with real lending rules, and finds the smallest change that turns a no into a yes.</p>
+              <div class="project-impact-metrics">
+                <span class="metric-badge"><i class="bx bx-file"></i> Almost any file, even scans</span>
+                <span class="metric-badge"><i class="bx bx-search"></i> 20+ lending checks</span>
+                <span class="metric-badge"><i class="bx bx-line-chart"></i> 2,000 simulated futures per loan</span>
               </div>
-              <ol class="flow" style="--n:4" aria-label="How FinSlash works, step by step">
-                <li style="--i:0"><strong>CSV</strong> <span>loan applicants</span></li>
-                <li style="--i:1"><strong>Pandas</strong> <span>cleans the data</span></li>
-                <li style="--i:2"><strong>Scikit-learn</strong> <span>logistic regression</span></li>
-                <li style="--i:3"><strong>Streamlit</strong> <span>decision and charts</span></li>
+              <div class="showcase-tags">
+                <span><i class="bx bx-line-chart"></i> ML</span><span><i class="bx bx-brain"></i> Scikit-learn</span><span><i class="bx bx-file"></i> OCR</span><span><i class="bx bx-trending-up"></i> Simulation</span><span><i class="bx bx-window-alt"></i> Streamlit</span>
+              </div>
+              <ol class="flow" style="--n:5" aria-label="How FinSlash works, step by step">
+                <li style="--i:0"><strong>Files</strong> <span>PDF, Excel, scans</span></li>
+                <li style="--i:1"><strong>Pandas</strong> <span>fixes names and units</span></li>
+                <li style="--i:2"><strong>Rules</strong> <span>decide, with reasons</span></li>
+                <li style="--i:3"><strong>Scikit-learn</strong> <span>gives a second opinion</span></li>
+                <li style="--i:4"><strong>Path to Yes</strong> <span>what would get approved</span></li>
               </ol>
               <div class="showcase-actions">
                 <a href="https://finslash-3jt.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn-action primary">
@@ -661,9 +667,9 @@
               </div>
               <p class="project-key-title">What it does</p>
               <ul class="project-key-features">
-                <li>Scores risk from the applicant’s details</li>
-                <li>Shows which details the prediction is based on</li>
-                <li>Lets you change the numbers and see the result update</li>
+                <li>Rebuilt after I found that version 1 only copied one column and ignored income</li>
+                <li>Plays each borrower’s next five years forward with job loss, hospital bills and rate rises</li>
+                <li>Links applications that share a phone or PAN, so stacked loans get caught</li>
               </ul>
             </div>
           </div>
@@ -1211,7 +1217,7 @@
       {"id": "elevatr", "name": "Elevatr", "kind": "project", "href": "https://github.com/AaryanGole26/Elevatr", "about": "Hiring platform", "words": "hiring recruitment interview video resume microservices services testing e2e typescript team Résumé and job FastAPI Next.js Flask PDF report"},
       {"id": "rasoiq", "name": "RasoIQ", "kind": "project", "href": "#project-11", "about": "Recipe ranking", "words": "recipe food cooking recommendation recommender ranking scoring Ingredients Flask API Scorer Penalty Recipes"},
       {"id": "drivesense", "name": "DriveSense", "kind": "project", "href": "#project-6", "about": "Driver wellness", "words": "computer vision camera face eye detection deep learning edge driver fatigue drowsiness sleep distraction phone real-time realtime Webcam OpenCV MediaPipe TFLite FastAPI Baseline Engine Response"},
-      {"id": "finslash", "name": "FinSlash", "kind": "project", "href": "#project-3", "about": "Loan decisions", "words": "loan finance bank fintech machine learning ml dashboard prediction regression classification data CSV Pandas Scikit-learn Streamlit"},
+      {"id": "finslash", "name": "FinSlash", "kind": "project", "href": "#project-3", "about": "Loan decisions", "words": "loan finance bank fintech credit cibil emi underwriting risk machine learning ml dashboard classification explainable shap fairness bias fraud simulation monte carlo optimisation ocr pdf excel data Files Pandas Rules Scikit-learn Path to Yes Streamlit"},
       {"id": "cinesleuth", "name": "CineSLEUTH", "kind": "project", "href": "#project-5", "about": "Film search", "words": "movie film recommendation recommender machine learning ml collaborative filtering search ranking data Film title Fuzzy match TF-IDF Apriori Films"},
       {"id": "lume", "name": "LUME", "kind": "project", "href": "#project-10", "about": "Meme generator", "words": "meme image caption multimodal generative ai llm vision Photo Llama Vision Groq Meme"},
       {"id": "cgpa", "name": "CGPA Calculator", "kind": "project", "href": "#project-9", "about": "Mumbai University", "words": "calculator student university education frontend web Marks Credits Formula Report"},
@@ -1246,7 +1252,7 @@
       {"id": "t-spacy", "name": "spaCy", "kind": "tool", "href": "#skills", "uses": ["optiresume", "elevatr"]},
       {"id": "t-web-scraping", "name": "Web scraping", "kind": "tool", "href": "#skills", "uses": ["optiresume", "citius"]},
       {"id": "t-streamlit", "name": "Streamlit", "kind": "tool", "href": "#skills", "uses": ["finslash", "cinesleuth", "lume"]},
-      {"id": "t-python", "name": "Python", "kind": "tool", "href": "#skills", "uses": ["nexus", "rento", "collatz", "arcadepy", "drivesense"]},
+      {"id": "t-python", "name": "Python", "kind": "tool", "href": "#skills", "uses": ["nexus", "rento", "collatz", "arcadepy", "drivesense", "finslash"]},
       {"id": "t-electron", "name": "Electron", "kind": "tool", "href": "#skills", "uses": ["limelight"]},
       {"id": "t-threejs", "name": "Three.js", "kind": "tool", "href": "#skills", "uses": ["limelight"]}
     ]
