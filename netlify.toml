@@ -1,6 +1,6 @@
 [build]
   # Publish only the site itself, so backend/ and config files are not served.
-  command = "mkdir -p dist && cp -r index.html assets dist/"
+  command = "mkdir -p dist && cp -r index.html assets drivesense dist/"
   publish = "dist"
 
 [functions]

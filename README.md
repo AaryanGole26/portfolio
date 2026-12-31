@@ -48,6 +48,10 @@ In MongoDB Atlas, Network Access must allow `0.0.0.0/0`, because Netlify Functio
 
 After deploying, open `/api/health` to see which of these work.
 
+## DriveSense demo
+
+`drivesense/` is a copy of `drivesense/web` from the [DriveSense repo](https://github.com/AaryanGole26/DriveSense), served at `/drivesense/`. Copy that folder over again to update it.
+
 ## Updating content
 
 - Add a project in `index.html`: one card in `.projects-list` and one entry in `.projects-nav`.
