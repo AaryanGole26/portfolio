@@ -55,6 +55,7 @@ After deploying, open `/api/health` to see which of these work.
 - Add the project to the `graphData` list at the end of `index.html`, and its `id` to the `uses` list of each tool it uses. The search graph reads from there.
 - Jobs in the Experience section are placed on the time axis from `data-from` and `data-to`. Leave `data-to` out for a current job.
 - Update `netlify/lib/knowledge.js` so the chatbot knows about it.
+- Project demos live on their own sites (DriveSense is at [drivesense-app.netlify.app](https://drivesense-app.netlify.app/)). If a page moves, add a redirect in `netlify.toml`.
 - Encode demo videos as H.264 with `-movflags +faststart` so they start quickly.
 
 ## Tech
