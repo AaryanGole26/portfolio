@@ -578,7 +578,7 @@
         <!-- Project 13 -->
         <div class="project-showcase" id="project-13" data-project="13" data-category="extra" data-priority="top">
           <div class="showcase-visual">
-            <div class="video-container" data-video="assets/videos/thesyndicate-demo.mp4">
+            <div class="video-container" data-video="assets/videos/thesyndicate-demo.mp4?v=2">
               <img src="assets/img/thesyndicate.webp" srcset="assets/img/thesyndicate-760.webp 760w, assets/img/thesyndicate.webp 1280w" sizes="(max-width: 820px) 370px, (max-width: 1500px) 440px, 760px" alt="THE Syndicate" class="showcase-img" loading="lazy" decoding="async">
               <video muted loop playsinline preload="none"></video>
               <button type="button" class="play-overlay-v2" aria-label="Play THE Syndicate demo video">
@@ -600,7 +600,7 @@
                 <span class="metric-badge"><i class="bx bx-network-chart"></i> 33 linked causes and sectors</span>
               </div>
               <div class="showcase-tags">
-                <span><i class="bx bx-network-chart"></i> LangGraph</span><span><i class="bx bx-bot"></i> CrewAI</span><span><i class="bx bx-data"></i> Chroma RAG</span><span><i class="bx bx-brain"></i> Gemini + Groq</span><span><i class="bx bxl-python"></i> FastAPI</span>
+                <span><i class="bx bx-network-chart"></i> LangGraph</span><span><i class="bx bx-bot"></i> CrewAI</span><span><i class="bx bx-data"></i> Chroma RAG</span><span><i class="bx bx-brain"></i> Gemini + Groq</span><span><i class="bx bx-bolt-circle"></i> n8n</span><span><i class="bx bxl-python"></i> FastAPI</span>
               </div>
               <ol class="flow" style="--n:5" aria-label="How THE Syndicate works, step by step">
                 <li style="--i:0"><strong>Scraper</strong> <span>reads 12 news feeds</span></li>
@@ -619,6 +619,7 @@
                 <li>Shows every agent working live, and replays the last run</li>
                 <li>Drops any signal whose quote isn’t in the article</li>
                 <li>Logs its own claims, then lets real prices grade them</li>
+                <li>Can run on a schedule through n8n, with an alert for loud, weak stories</li>
               </ul>
             </div>
           </div>
