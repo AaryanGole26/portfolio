@@ -551,7 +551,7 @@
             <div class="info-content">
               <span class="info-tag">Research / Coursework</span>
               <h3>Elevatr</h3>
-              <p class="project-summary">A hiring platform that screens resumes, then books and runs the first interview with an AI interviewer. Every score shows its evidence. Built with a team of six at VCET, with an agent workflow based on our IEEE paper.</p>
+              <p class="project-summary">A hiring platform that screens resumes, then books and runs the first interview with an AI interviewer. Every score shows its evidence. Its resume checker and builder come from OptiResume, reused here as a module. Built with a team of six at VCET, with an agent workflow based on our IEEE paper.</p>
               <div class="project-impact-metrics">
                 <span class="metric-badge"><i class="bx bx-bot"></i> 6 LangGraph agents</span>
                 <span class="metric-badge"><i class="bx bx-network-chart"></i> Public MCP server, 8 tools</span>
@@ -578,6 +578,7 @@
               <p class="project-key-title">What it does</p>
               <ul class="project-key-features">
                 <li>Scores a resume again with the name and personal details hidden, and corrects it if the score moves</li>
+                <li>Checks and builds resumes for candidates, through the OptiResume module</li>
                 <li>Lets a candidate who drops out rejoin at the same question</li>
                 <li>Shows every agent’s step, and has a reviewer that sends weak work back</li>
               </ul>
@@ -603,7 +604,7 @@
             <div class="info-content">
               <span class="info-tag">Research / Coursework</span>
               <h3>OptiResume</h3>
-              <p class="project-summary">Checks a resume against a job description, then helps you improve it. The backend is a FastAPI service that parses, scores and exports.</p>
+              <p class="project-summary">Checks a resume against a job description, then helps you improve it. The backend is a FastAPI service that parses, scores and exports. It’s now a module of Elevatr too, where it handles resume analysis and the resume builder.</p>
               <div class="project-impact-metrics">
                 <span class="metric-badge"><i class="bx bx-bolt-circle"></i> 40% faster resume processing</span>
                 <span class="metric-badge"><i class="bx bx-file"></i> 6 ATS templates</span>
@@ -1326,8 +1327,8 @@
     [
       {"id": "lawpal", "name": "LawPal", "kind": "project", "href": "#project-1", "about": "Legal assistant", "words": "law legal court pipeline judgment chatbot voice speech multilingual hindi semantic search vector llm auth ipc bns criminal family business citations Question Planner Search Groq Checker"},
       {"id": "rento", "name": "Rento", "kind": "project", "href": "#project-4", "about": "Tool rental store", "words": "payments webhook gateway ecommerce shop store rental booking inventory checkout upi auth database backend Cart Django Razorpay Verify PostgreSQL"},
-      {"id": "optiresume", "name": "OptiResume", "kind": "project", "href": "#project-2", "about": "Résumé matching", "words": "resume cv ats job scraping scraper nlp parsing document pdf agent tools Résumé FastAPI Matcher Gemini LaTeX"},
-      {"id": "elevatr", "name": "Elevatr", "kind": "project", "href": "#project-14", "about": "Hiring platform", "words": "hiring recruitment interview video resume screening agent agents agentic multi-agent orchestration explainable fairness microservices services testing e2e typescript team auth scheduling Résumé Screening Booking AI interview Recruiter"},
+      {"id": "optiresume", "name": "OptiResume", "kind": "project", "href": "#project-2", "about": "Résumé matching", "words": "elevatr module builder analysis resume cv ats job scraping scraper nlp parsing document pdf agent tools Résumé FastAPI Matcher Gemini LaTeX"},
+      {"id": "elevatr", "name": "Elevatr", "kind": "project", "href": "#project-14", "about": "Hiring platform", "words": "optiresume module builder analysis hiring recruitment interview video resume screening agent agents agentic multi-agent orchestration explainable fairness microservices services testing e2e typescript team auth scheduling Résumé Screening Booking AI interview Recruiter"},
       {"id": "rasoiq", "name": "RasoIQ", "kind": "project", "href": "#project-11", "about": "Recipe ranking", "words": "recipe food cooking recommendation recommender ranking scoring Ingredients Flask API Scorer Penalty Recipes"},
       {"id": "drivesense", "name": "DriveSense", "kind": "project", "href": "#project-6", "about": "Driver wellness", "words": "computer vision camera face eye detection deep learning edge driver fatigue drowsiness sleep distraction phone real-time realtime Webcam OpenCV MediaPipe TFLite FastAPI Baseline Engine Response"},
       {"id": "finslash", "name": "FinSlash", "kind": "project", "href": "#project-3", "about": "Loan decisions", "words": "loan finance bank fintech credit cibil emi underwriting risk machine learning ml dashboard classification explainable shap fairness bias fraud simulation monte carlo optimisation ocr pdf excel data Files Pandas Rules Scikit-learn Path to Yes Streamlit"},
