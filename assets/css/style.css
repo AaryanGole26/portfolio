@@ -309,37 +309,6 @@ body.loaded {
 }
 
 /* ========================
-   TECH BADGES
-======================== */
-.tech-badges {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 28px;
-  animation: fadeSlideUp 0.8s ease-out 0.2s both;
-  position: relative;
-  z-index: 0;
-}
-
-.tech-badge {
-  display: inline-block;
-  padding: 6px 16px;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background: var(--bg-surface);
-  letter-spacing: 0.5px;
-  transition: all 0.3s;
-}
-
-.tech-badge:hover {
-  border-color: var(--accent);
-  color: var(--accent-light);
-  background: rgba(var(--tint-rgb), 0.08);
-}
-
-/* ========================
    PROFILE BADGE
 ======================== */
 .profile-badge {
@@ -754,10 +723,6 @@ body.loaded {
     align-items: center;
   }
 
-  .tech-badges {
-    justify-content: center;
-  }
-
   .hero-description {
     max-width: 480px;
   }
@@ -823,13 +788,6 @@ body.loaded {
     font-size: 2rem;
   }
   
-  .tech-badges {
-    transform: scale(0.8);
-    margin: 0 auto 20px;
-    justify-content: center;
-    width: fit-content;
-  }
-
   .hero-pic-mobile .hero-image-card {
     max-width: 180px;
   }

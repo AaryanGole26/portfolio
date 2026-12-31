@@ -35,12 +35,6 @@
   .hero-cta, .socials { justify-content: center; }
   .hero-pic-mobile { display: flex; justify-content: center; margin: 10px 0; }
   .hero-pic-mobile .hero-image-card { max-width: 180px; }
-  .tech-badges {
-    transform: scale(0.85);
-    transform-origin: center;
-    justify-content: center;
-  }
-
   /* ABOUT */
   .info-item { padding: 20px; }
 
@@ -243,14 +237,8 @@
 /*───────────────────────────────────────
    HERO SPACING AND SMALL-SCREEN CONTROLS
 ───────────────────────────────────────*/
-.tech-badge { white-space: nowrap; }
-
 @media (min-width: 821px) and (max-height: 720px) {
   .hero-content { padding-top: 96px; padding-bottom: 24px; }
-}
-
-@media (max-width: 480px) {
-  .tech-badges { flex-wrap: wrap; justify-content: center; }
 }
 
 @media (max-width: 360px) {
@@ -265,7 +253,6 @@
   .footer-center { flex-wrap: wrap; justify-content: center; }
   .btn-primary, .btn-secondary { padding-left: 16px; padding-right: 16px; }
   .hero-cta { flex-wrap: wrap; }
-  .tech-badges { flex-wrap: wrap; }
 }
 
 /*───────────────────────────────────────

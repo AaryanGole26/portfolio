@@ -286,7 +286,6 @@ body.light-mode :is(.form-group input, .form-group textarea) { background: #fff;
   .hero-text h1 { margin: 2px 0 16px; font-size: clamp(3rem, min(17vw, 9svh), 5.4rem); }
   .hero-pic-mobile { margin: 0 0 16px; }
   .hero-pic-mobile .hero-image-card { width: min(58vw, 25svh, 280px); max-width: none; }
-  .tech-badges { margin: 0 auto 14px; }
   .hello-text { margin-bottom: 0; }
   .hero-description { margin-bottom: 18px; font-size: 16px; line-height: 1.5; }
   .hero-cta { margin-bottom: 16px; }
